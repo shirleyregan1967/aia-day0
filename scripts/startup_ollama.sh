@@ -1,6 +1,33 @@
 #!/bin/bash
 # startup_ollama.sh - Start and warm up Ollama for lab exercises
 
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ---- Ensure prerequisites ----
+install_zstd() {
+  if command -v zstd >/dev/null 2>&1; then
+    echo "zstd already installed"
+    return
+  fi
+
+  echo "Installing zstd..."
+
+  if command -v apt-get >/dev/null 2>&1; then
+    sudo apt-get update -y
+    sudo apt-get install -y zstd curl ca-certificates
+  elif command -v dnf >/dev/null 2>&1; then
+    sudo dnf install -y zstd curl ca-certificates
+  elif command -v yum >/dev/null 2>&1; then
+    sudo yum install -y zstd curl ca-certificates
+  elif command -v pacman >/dev/null 2>&1; then
+    sudo pacman -Sy --noconfirm zstd curl ca-certificates
+  else
+    echo "ERROR: Unsupported package manager. Install 'zstd' manually and rerun."
+    exit 1
+  fi
+}
+
 echo "========================================"
 echo "Ollama Startup & Warmup Script"
 echo "========================================"
@@ -12,6 +39,7 @@ if command -v ollama &> /dev/null; then
     echo "✓ Ollama is already installed"
 else
     echo "  Installing Ollama..."
+    install_zstd
     curl -fsSL https://ollama.com/install.sh | sh
     echo "✓ Ollama installed"
 fi
@@ -39,21 +67,30 @@ echo "Step 4: Checking for llama3.2:3b model..."
 if ollama list | grep -q "llama3.2:3b"; then
     echo "✓ llama3.2:3b model already present"
 else
-    echo "  Pulling llama3.2:3b model (this may take a few minutes)..."
+    echo "  Pulling llama3.2 models (this may take a few minutes)..."
     ollama pull llama3.2:3b
-    echo "✓ llama3.2:3b model downloaded"
+    ollama pull llama3.2:latest
+    ollama pull llama3.2:1b
+    echo "✓ llama3.2 models downloaded"
 fi
 echo ""
 
-# Step 5: Warm up the model with a simple query
-echo "Step 5: Warming up llama3.2:3b model..."
-echo "  Running test inference to load model into memory..."
-curl -s -X POST http://localhost:11434/api/generate -d '{
-  "model": "llama3.2:3b",
-  "prompt": "Hello",
-  "stream": false
-}' > /dev/null
-echo "✓ Model warmed up and ready"
+# Step 5: Display status
+echo "========================================"
+echo "Status: Ollama Ready for Labs"
+echo "========================================"
+echo ""
+echo "Available models:"
+ollama list
+echo ""
+echo "Ollama API endpoint: http://localhost:11434"
+echo "Ollama PID: $OLLAMA_PID"
+echo ""
+
+echo ""
+echo "To stop Ollama later, run:"
+echo "  kill $OLLAMA_PID"
+echo "  or use: pkill ollama"
 echo ""
 
 # Step 6: Set up color wrapper and aliases for lab exercises
