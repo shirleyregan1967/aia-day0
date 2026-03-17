@@ -1,7 +1,7 @@
 # Enterprise AI Accelerator - Day 0
 ## AI Concepts and Readiness
 ## Session labs 
-## Revision 1.6 - 03/17/26
+## Revision 1.7 - 03/17/26
 ## (c) 2026 Tech Skills Transformations
 
 **Follow the startup instructions in the README.md file IF NOT ALREADY DONE!**
@@ -608,6 +608,8 @@ When prompted, enter a question like "What is the capital of France?" and press 
 # Lab #4 - Creating Your Own Intelligence Briefing
 
 **Purpose: Use AI to help keep you up-to-date on AI.**
+
+**NOTE: It is recommended not to use the ollama model in the codespace for this one. Use any other chat interface (such as ChatGPT) instead.**
 
 <br><br>
 
