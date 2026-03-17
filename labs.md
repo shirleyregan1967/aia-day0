@@ -483,32 +483,42 @@ Review outputs from all five techniques:
 
 <br><br>
 
-## 1. The Ollama app is already installed as part of the codespace setup. To see the different options Ollama makes available for working with models, you can run the first second command below in the *TERMINAL*. 
+## 1. Ollama options
+
+The Ollama app is already installed as part of the codespace setup. To see the different options Ollama makes available for working with models, you can run the first second command below in the *TERMINAL*. 
 
 ```
-ollama
+ollama --help
 ```
 
 <br><br>
 
-## 2. We can also look at what models are available currently for us to use with the command below. 
+## 2. Available models
+
+We can also look at what models are available currently for us to use with the command below. 
 
 ```
 ollama list
 ```
 
-## 3. You'll see that it has the llama3.2:3b model available. Let's find out more about this model. Go to https://ollama.com and in the *Search models* box at the top, enter *llama*. In the list that pops up, choose the entry for "llama3.2".
+## 3. Model search
+
+You'll see that it has the llama3.2:3b model available. Let's find out more about this model. Go to https://ollama.com and in the *Search models* box at the top, enter *llama*. In the list that pops up, choose the entry for "llama3.2".
 
 ![searching for llama](./images/aia-0-6.png?raw=true "searching for llama")
 
 <br><br>
 
-## 4. This will put you on the specific page about that model. Scroll down and scan the various information available about this model.
+## 4. Model detail
+
+This will put you on the specific page about that model. Scroll down and scan the various information available about this model.
 ![reading about llama3.2](./images/aia-0-7.png?raw=true "reading about llama3.2")
 
 <br><br>
 
-## 5. Let's run the model in interactive mode with the command below. This will load it and make it available to query/prompt. 
+## 5. Interactive mode
+
+Let's run the model as we did for prompting in interactive mode with the command below. This will load it and make it available to query/prompt. 
 
 ```
 ollama run llama3.2
@@ -518,7 +528,9 @@ ollama run llama3.2
 
 <br><br>
 
-## 6. Now you can query the model by inputting text at the *>>>Send a message (/? for help)* prompt.  Let's ask it about what the weather is in Paris. What you'll see is it telling you that it doesn't have access to current weather data and suggesting some ways to gather it yourself.
+## 6. Prompt example
+
+Now you can query the model by inputting text at the *>>>Send a message (/? for help)* prompt.  Let's ask it about what the weather is in Paris. What you'll see is it telling you that it doesn't have access to current weather data and suggesting some ways to gather it yourself.
 
 ```
 What's the current weather in Paris?
@@ -528,7 +540,9 @@ What's the current weather in Paris?
 
 <br><br>
 
-## 7. Now, let's try a call with the API. You can stop the current run with a Ctrl-D or switch to another terminal. Then put in the command below (or whatever simple prompt you want). 
+## 7. API call
+
+Now, let's try a call with the API. You can stop the current run with a Ctrl-D or switch to another terminal. Then put in the command below (or whatever simple prompt you want). 
 
 ```
 curl http://localhost:11434/api/generate -d '{
@@ -540,13 +554,17 @@ curl http://localhost:11434/api/generate -d '{
 
 <br><br>
 
-## 8. This will take a minute or so to run. You should see a long text response . You can try out some other prompts/queries if you want.
+## 8. Response
+
+This may take a long time to run. You should see a long text response . You can try out some other prompts/queries if you want.
 
 ![query response](./images/aia-0-10.png?raw=true "Query response")
 
 <br><br>
 
-## 9. Now let's try a simple Python script that uses Ollama programmatically. We have a basic example script called `simple_ollama.py`. Take a look at it either via [**simple_ollama.py**](./simple_ollama.py) or via the command below.
+## 9. Scripting with Python 
+
+Now let's try a simple Python script that uses Ollama programmatically. We have a basic example script called `simple_ollama.py`. Take a look at it either via [**simple_ollama.py**](./simple_ollama.py) or via the command below.
 
 ```
 code simple_ollama.py
@@ -564,7 +582,9 @@ You should see a simple script that:
 
 <br><br>
 
-## 10. Now you can run the script with the command below. 
+## 10. Running the program
+
+Now you can run the script with the command below. 
 
 ```
 python simple_ollama.py
@@ -572,7 +592,9 @@ python simple_ollama.py
 
 <br><br>
 
-## 11. When prompted, enter a question like "What is the capital of France?" and press Enter. You should see the model's response printed to the terminal. This demonstrates how easy it is to integrate Ollama into a Python application. Feel free to try other prompts. 
+## 11. Interacting with the AI via the program
+
+When prompted, enter a question like "What is the capital of France?" and press Enter. You should see the model's response printed to the terminal. This demonstrates how easy it is to integrate Ollama into a Python application. Feel free to try other prompts. 
 
 
 ![running program](./images/aia-0-11.png?raw=true "Running program")
