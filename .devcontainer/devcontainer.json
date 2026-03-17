@@ -51,6 +51,6 @@
             ]
         }
     },
-    "postCreateCommand": "bash -i scripts/pysetup.sh py_env && bash -i scripts/startup_ollama.sh",
+    "postCreateCommand": "bash -i scripts/pysetup.sh py_env && bash -i scripts/startup_ollama.sh && bash -i scripts/warmup_ollama.sh",
     "postAttachCommand": "source ~/.ollama_colors.sh 2>/dev/null || true"
 }
