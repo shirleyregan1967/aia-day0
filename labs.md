@@ -97,7 +97,14 @@ Ask the model to create rule-based logic:
 ```bash
 ollama run llama3.2:3b "You are designing a traditional rule-based AI system for customer classification.
 
-Create explicit IF-THEN rules to categorize customers:
+Dataset:
+- Customer A: 5 purchases, avg \$45, categories: electronics, books
+- Customer B: 2 purchases, avg \$120, categories: clothing, accessories
+- Customer C: 12 purchases, avg \$25, categories: books, home goods
+- Customer D: 1 purchase, \$200, category: electronics
+- Customer E: 8 purchases, avg \$35, categories: books, toys
+
+Create explicit IF-THEN rules to categorize these customers:
 
 Rules format:
 IF [condition] THEN [action/classification]
@@ -107,7 +114,7 @@ Consider:
 - Average order value (high: \$100+, medium: \$30-99, low: <\$30)
 - Category preferences
 
-Create 5 specific rules for customer classification and recommended actions. Be precise and deterministic."
+Create 5 specific rules for customer classification and recommended actions. Apply each rule to the customers above. Be precise and deterministic."
 ```
 
 **Observe:** Traditional AI uses **explicit, human-coded rules**. It's deterministic, transparent, but inflexible. 
@@ -130,12 +137,18 @@ Ask the model to explain ML prediction:
 ```bash
 ollama run llama3.2:3b "You are explaining how a machine learning model would approach customer prediction.
 
-Training data: Customer A-E purchase history
+Training data:
+- Customer A: 5 purchases, avg \$45, categories: electronics, books
+- Customer B: 2 purchases, avg \$120, categories: clothing, accessories
+- Customer C: 12 purchases, avg \$25, categories: books, home goods
+- Customer D: 1 purchase, \$200, category: electronics
+- Customer E: 8 purchases, avg \$35, categories: books, toys
+
+Recent behavior: Customer C browsed 'kitchen gadgets' 3 times this week
 
 Explain in simple terms:
 1. What patterns would an ML model learn from this data? (e.g., purchase frequency → category preferences)
-2. Given: Customer C browsed 'kitchen gadgets' 3 times this week
-   What would the ML model predict? (probability of purchase, recommended products)
+2. Based on the training data and recent behavior, what would the ML model predict for Customer C? (probability of purchase, recommended products)
 3. How is this different from rule-based AI?
 
 Keep explanation under 100 words, focus on 'learning from patterns' vs 'following rules'."
