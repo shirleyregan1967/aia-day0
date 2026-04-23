@@ -1,7 +1,7 @@
 # Enterprise AI Accelerator - Day 0
 ## AI Concepts and Readiness
 ## Session labs 
-## Revision 1.9 - 04/23/26
+## Revision 1.10 - 04/23/26
 ## (c) 2026 Tech Skills Transformations
 
 **Follow the startup instructions in the README.md file IF NOT ALREADY DONE!**
@@ -230,64 +230,6 @@ Be creative and personalized. This is NEW content, not analysis."
 
 <br><br>
 
-## 6. Understanding the Hierarchy
-
-Let's clarify how these concepts relate:
-
-**Reset to white for neutral explanations:**
-```bash
-white
-```
-
-```bash
-ollama run llama3.2:3b "Explain the relationship between AI, Machine Learning, Deep Learning, and Generative AI in a hierarchy.
-
-Use this format:
-- Artificial Intelligence (AI) is: [definition]
-  - Machine Learning (ML) is: [subset definition]
-    - Deep Learning (DL) is: [subset definition]
-      - Generative AI is: [subset definition]
-
-Where does Data Science fit? [separate or overlapping?]
-
-Use a simple analogy (like Russian nesting dolls or tools in a toolbox). Keep under 100 words."
-```
-
-**Observe:**
-- **AI** is the broadest concept (any system exhibiting intelligent behavior)
-- **ML** is a subset of AI (systems that learn from data)
-- **Deep Learning** is a subset of ML (using neural networks with multiple layers)
-- **Generative AI** is a subset of Deep Learning (systems that create new content)
-- **Data Science** is a separate discipline that overlaps with all of them
-
-<br><br>
-
-## 7. Compare and Decide - When to Use What?
-
-Let's see practical guidance on choosing the right approach:
-
-```bash
-ollama run llama3.2:3b "For each scenario, identify whether Data Science, Traditional AI, Machine Learning, Deep Learning, or Generative AI is the BEST fit:
-
-Scenario 1: Understanding why sales dropped last quarter
-Scenario 2: Automatically flagging fraudulent transactions in real-time
-Scenario 3: Writing personalized product descriptions for 10,000 items
-Scenario 4: Sorting emails into folders based on fixed company policies
-Scenario 5: Predicting which customers will cancel their subscription
-Scenario 6: Analyzing customer selfies to recommend clothing sizes
-
-Format:
-Scenario X: [Answer] - [One sentence why]
-
-Be specific about which approach and explain the reasoning."
-```
-
-**Observe:** Each discipline excels at different types of problems. The key is matching the tool to the task.
-
-<br><br>
-
-
-<br><br>
 
 ## Bonus: Test Your Understanding
 
