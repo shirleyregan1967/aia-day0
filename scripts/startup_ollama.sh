@@ -106,17 +106,18 @@ cat > ~/.ollama_colors.sh << 'EOF'
 ollama() {
     if [ "$1" = "run" ]; then
         local color="${OLLAMA_COLOR:-\033[1;37m}"
+        local reset="\033[0m"
         local context="${OLLAMA_CONTEXT:-}"
 
         # Print context label if set
         if [ -n "$context" ]; then
-            echo -e "\n${color}${context}\033[0m"
+            echo -e "\n${color}${context}${reset}"
         fi
 
-        # Print model output in color
-        echo -e "${color}"
-        command ollama "$@"
-        echo -e "\033[0m"
+        # Apply color to every line of output so it persists
+        # Suppress stderr (GIN log lines) which can interleave and reset colors
+        # Use sed in unbuffered mode to preserve token-by-token streaming
+        command ollama "$@" 2>/dev/null | sed -u "s/^/$(printf "${color}")/" | sed -u "s/$/$(printf "${reset}")/"
     else
         command ollama "$@"
     fi
@@ -180,3 +181,4 @@ echo "  or use: pkill ollama"
 echo ""
 echo "Ready for lab exercises!"
 echo "========================================"
+
