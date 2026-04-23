@@ -1,7 +1,7 @@
 # Enterprise AI Accelerator - Day 0
 ## AI Concepts and Readiness
 ## Session labs 
-## Revision 1.8 - 04/23/26
+## Revision 1.7 - 03/17/26
 ## (c) 2026 Tech Skills Transformations
 
 **Follow the startup instructions in the README.md file IF NOT ALREADY DONE!**
@@ -172,18 +172,22 @@ dl-color
 Ask the model to explain deep learning capabilities:
 
 ```bash
-ollama run llama3.2:3b "You are explaining deep learning in the context of e-commerce.
+ollama run llama3.2:3b "You are explaining how deep learning would enhance our e-commerce customer analysis beyond what traditional ML can do.
 
-Traditional ML: Works well with structured data (tables, numbers)
-Deep Learning: Excels with unstructured data (images, text, behavior sequences)
+Customer data:
+- Customer A: 5 purchases, avg \$45, categories: electronics, books
+- Customer B: 2 purchases, avg \$120, categories: clothing, accessories
+- Customer C: 12 purchases, avg \$25, categories: books, home goods (browsed 'kitchen gadgets' 3 times this week)
+- Customer D: 1 purchase, \$200, category: electronics
+- Customer E: 8 purchases, avg \$35, categories: books, toys
 
-For our customer data scenario:
-1. What could a deep learning model do that traditional ML cannot?
-   (Hint: analyzing product images, understanding review sentiment, sequential behavior patterns)
-2. Give 2 specific examples using neural networks
-3. Explain why it needs more data and computing power
+Traditional ML can predict what Customer C might buy next based on the structured data above. But our store also has product images, customer review text, and detailed clickstream logs (pages visited, time spent, scroll depth).
 
-Keep under 100 words. Focus on 'complex patterns in unstructured data'."
+Explain:
+1. Pick 2 customers above. For each, describe one specific thing a deep learning model could learn about them from unstructured data (images, review text, or browsing sequences) that traditional ML using only the structured data above could NOT
+2. Name the type of neural network used for each (CNN, RNN/LSTM, or Transformer) and why that architecture fits
+
+Keep under 150 words."
 ```
 
 **Observe:** Deep Learning uses **neural networks** to automatically learn hierarchical representations. 
