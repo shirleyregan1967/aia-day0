@@ -42,7 +42,6 @@ For the mechanics, there a couple of things to note:
 
 - We'll be using a tool called Ollama to provide access in the Codespace to an LLM
 - We'll be using a small LLM (llama3.2:3b) that was downloaded as part of the setup
-- We'll set different colors for the LLM outupt for each type of approach to help distinguish them among all the output from the lab
 - You can copy and paste the prompts from the gray boxes - be sure and get all of it
 - You do not need to understand all the terms in the output - the goal is to show the different ways the data is processed/leveraged for each type of AI area
 
@@ -51,11 +50,6 @@ For the mechanics, there a couple of things to note:
 ## 1. Data Science Approach - "What Happened?"
 
 **Data Science** focuses on extracting insights from data using statistics, visualization, and analysis. It answers: **"What happened and why?"**
-
-**Set color to Blue for Data Science:**
-```bash
-ds-color
-```
 
 Ask the model to perform a data science analysis:
 
@@ -86,11 +80,6 @@ Provide statistical summary in under 100 words."
 ## 2. Traditional AI Approach - "Apply Logic Rules"
 
 **Traditional AI** (also called symbolic AI or rule-based AI) uses human-defined rules and logic. It answers: **"What should we do based on predefined rules?"
-
-**Set color to Magenta for Traditional AI:**
-```bash
-ai-color
-```
 
 Ask the model to create rule-based logic:
 
@@ -127,11 +116,6 @@ Create 5 specific rules for customer classification and recommended actions. App
 
 **Machine Learning** learns patterns from data automatically and makes predictions. It answers: **"What is likely to happen next?"
 
-**Set color to Green for Machine Learning:**
-```bash
-ml-color
-```
-
 Ask the model to explain ML prediction:
 
 ```bash
@@ -164,11 +148,6 @@ Keep explanation under 100 words, focus on 'learning from patterns' vs 'followin
 
 **Deep Learning** is a subset of ML using neural networks with many layers. It excels at finding complex patterns in unstructured data. It answers: **"Can you understand this complex, unstructured information?"
 
-**Set color to Cyan for Deep Learning:**
-```bash
-dl-color
-```
-
 Ask the model to explain deep learning capabilities:
 
 ```bash
@@ -199,11 +178,6 @@ Keep under 150 words."
 ## 5. Generative AI Approach - "Create Something New"
 
 **Generative AI** creates new, original content based on patterns learned from training data. It answers: **"Can you generate something new and creative?"**
-
-**Set color to Yellow for Generative AI:**
-```bash
-gen-color
-```
 
 Now use the actual Generative AI model to CREATE content:
 
@@ -267,7 +241,7 @@ Try these challenges:
 
 # Lab #2 - Prompt Engineering: Advanced Techniques for Product Review Analysis
 
-**Purpose: Learn how different prompting strategies dramatically affect model accuracy and consistency by analyzing product reviews. This lab demonstrates key prompt engineering techniques including role-based prompting, chain-of-thought reasoning, structured templates, and meta-prompting for real-world sentiment analysis. (Optional: If you want, you can reuse some of the color commands from lab1 to change color output for different prompt types.)  Remember you can copy and paste the prompts.
+**Purpose: Learn how different prompting strategies dramatically affect model accuracy and consistency by analyzing product reviews. This lab demonstrates key prompt engineering techniques including role-based prompting, chain-of-thought reasoning, structured templates, and meta-prompting for real-world sentiment analysis. Remember you can copy and paste the prompts.
 
 <br><br>
 
